@@ -11,8 +11,8 @@
 //    5. 複製部署後的 URL，貼到 script.js 的 API_URL 變數
 // =====================================================================
 
-const SPREADSHEET_ID = '1Pac4pEMac3QEru2lRPpA0CLpfsESy0c_2MxzwusbGaY'; // ← ★ 填入您 Google Sheets 的試算表 ID
-const DRIVE_FOLDER_ID = '1DHxk7d44WOPYuU4GCgje-y8nCwDV62o-'; // ← ★ 填入您 Google Drive 資料夾的 ID
+const SPREADSHEET_ID = '1JxTpZY0MrWjcHQ8pjTfGcIWLPVwYLU1vhOYBrzniUfA'; // ← ★ 填入您 Google Sheets 的試算表 ID
+const DRIVE_FOLDER_ID = '1r0hGnq4R5_ME0uKTbtGsIwMeCiK-eGyj'; // ← ★ 填入您 Google Drive 資料夾的 ID
 const SHEET_NAME = '打卡紀錄';
 const CONFIG_SHEET_NAME = '系統設定';
 

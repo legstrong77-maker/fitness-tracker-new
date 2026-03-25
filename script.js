@@ -6,7 +6,7 @@
    ★ 請先完成 Apps Script 設定，並將部署後的 URL 填入
    ===================================================================== */
 
-const API_URL = 'https://script.google.com/macros/s/AKfycbzYlSFus1TfhKpqFowLRntGFo4bw8aPFizl6_T_iui0076aypwaHeCHJvQzwNlssFqHDA/exec'
+const API_URL = 'https://script.google.com/macros/s/AKfycbzUJWf6OBpDEsE7e4wKhLZwpUjTmSP4UqdyTyEjuC2y0Ca3f4Zg1WSmCHG6AvHfZCYa6w/exec'
 /* =====================================================================
    全域狀態
    ===================================================================== */

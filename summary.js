@@ -1,5 +1,5 @@
 // summary.js
-const API_URL = 'https://script.google.com/macros/s/AKfycbzYlSFus1TfhKpqFowLRntGFo4bw8aPFizl6_T_iui0076aypwaHeCHJvQzwNlssFqHDA/exec';
+const API_URL = 'https://script.google.com/macros/s/AKfycbzUJWf6OBpDEsE7e4wKhLZwpUjTmSP4UqdyTyEjuC2y0Ca3f4Zg1WSmCHG6AvHfZCYa6w/exec';
 
 document.addEventListener('DOMContentLoaded', () => {
   initSummaryData();
@@ -36,13 +36,13 @@ async function initSummaryData() {
 function populateDropdowns() {
   const nameSelect = document.getElementById('nameSelect');
   const monthSelect = document.getElementById('monthSelect');
-  
+
   // Keep current selection if any
   const currentName = nameSelect.value;
   const currentMonth = monthSelect.value;
 
   const names = [...new Set(allRecords.map(r => r.name))].filter(n => n).sort();
-  const months = [...new Set(allRecords.map(r => r.date.substring(0, 7)))].filter(m => m).sort((a,b) => b.localeCompare(a)); 
+  const months = [...new Set(allRecords.map(r => r.date.substring(0, 7)))].filter(m => m).sort((a, b) => b.localeCompare(a));
 
   let nameHtml = '<option value="">— 選擇成員 —</option>';
   nameHtml += names.map(n => `<option value="${n}">${n}</option>`).join('');
@@ -61,7 +61,7 @@ function populateDropdowns() {
   const paramMonth = urlParams.get('month');
 
   let shouldAutoGenerate = false;
-  
+
   if (paramName && names.includes(paramName)) {
     nameSelect.value = paramName;
     shouldAutoGenerate = true;
@@ -90,7 +90,7 @@ function shareToLine() {
   const currentUrl = encodeURIComponent(window.location.href);
   const name = document.getElementById('nameSelect').value;
   const text = encodeURIComponent(`快來看看 ${name} 的每月運動成果回顧！✨\n`);
-  
+
   // 開啟 LINE 分享指定畫面
   window.open(`https://line.me/R/msg/text/?${text}${currentUrl}`, '_blank');
 }
@@ -98,19 +98,19 @@ function shareToLine() {
 async function generateReport() {
   const name = document.getElementById('nameSelect').value;
   const month = document.getElementById('monthSelect').value;
-  
+
   if (!name || !month) return alert('請先選擇成員與月份！');
 
   // 更新網址列以供分享，但不重新整理網頁
   const newUrl = new URL(window.location.href);
   newUrl.searchParams.set('name', name);
   newUrl.searchParams.set('month', month);
-  window.history.pushState({path: newUrl.href}, '', newUrl.href);
+  window.history.pushState({ path: newUrl.href }, '', newUrl.href);
 
   const btn = document.getElementById('generateBtn');
   const loading = document.getElementById('loadingIndicator');
   const reportSection = document.getElementById('reportSection');
-  
+
   const checkins = allRecords.filter(r => r.name === name && r.date.startsWith(month));
 
   btn.disabled = true;
@@ -122,7 +122,7 @@ async function generateReport() {
     // 1. Build Timeline
     const timelineContainer = document.getElementById('timelineContainer');
     timelineContainer.innerHTML = '';
-    
+
     if (checkins.length === 0) {
       timelineContainer.innerHTML = '<p style="color:var(--text-secondary)">這個月沒有打卡紀錄喔！</p>';
     } else {
@@ -131,11 +131,11 @@ async function generateReport() {
         const item = document.createElement('div');
         item.className = 'timeline-item';
         item.style.animationDelay = `${idx * 0.15}s`;
-        
+
         let html = `<div class="tl-date">${r.date}</div>`;
         if (r.description) html += `<div class="tl-desc">${r.description}</div>`;
         if (r.photoUrl) html += `<img src="${r.photoUrl}" alt="打卡照" class="tl-photo">`;
-        
+
         item.innerHTML = html;
         timelineContainer.appendChild(item);
       });
@@ -159,19 +159,19 @@ async function generateReport() {
         records: checkins
       })
     })
-    .then(r => r.json())
-    .then(data => {
-      document.getElementById('aiLoading').classList.add('hidden');
-      if (data.status === 'ok') {
-        document.getElementById('aiContent').innerHTML = parseMarkdown(data.advice);
-      } else {
-        document.getElementById('aiContent').innerHTML = `<p style="color:#f87171;">無法取得分析：${data.message}</p>`;
-      }
-    })
-    .catch(err => {
-      document.getElementById('aiLoading').classList.add('hidden');
-      document.getElementById('aiContent').innerHTML = `<p style="color:#f87171;">網路連線錯誤，無法載入 AI 分析 😢</p>`;
-    });
+      .then(r => r.json())
+      .then(data => {
+        document.getElementById('aiLoading').classList.add('hidden');
+        if (data.status === 'ok') {
+          document.getElementById('aiContent').innerHTML = parseMarkdown(data.advice);
+        } else {
+          document.getElementById('aiContent').innerHTML = `<p style="color:#f87171;">無法取得分析：${data.message}</p>`;
+        }
+      })
+      .catch(err => {
+        document.getElementById('aiLoading').classList.add('hidden');
+        document.getElementById('aiContent').innerHTML = `<p style="color:#f87171;">網路連線錯誤，無法載入 AI 分析 😢</p>`;
+      });
 
   } catch (err) {
     alert('發生錯誤：' + err.message);
@@ -190,7 +190,7 @@ function parseMarkdown(text) {
     .replace(/\*(.*?)\*/gim, '<em>$1</em>')
     .replace(/\n\n/gim, '</p><p>')
     .replace(/\n/gim, '<br>');
-    
+
   return `<p>${html}</p>`;
 }
 
@@ -204,7 +204,7 @@ async function downloadAndUploadPDF() {
   const name = document.getElementById('nameSelect').value;
   const month = document.getElementById('monthSelect').value;
   const filename = `${name}_${month}_轉檔回顧.pdf`;
-  
+
   // 暫時加上匯出模式，關閉毛玻璃以免渲染成灰塊，並給予實體深色底
   document.body.classList.add('pdf-export-mode');
   document.documentElement.classList.add('pdf-export-mode');
@@ -218,13 +218,13 @@ async function downloadAndUploadPDF() {
   const elementHeight = element.scrollHeight;
 
   const opt = {
-    margin:       [10, 10, 10, 10],
-    filename:     filename,
-    image:        { type: 'jpeg', quality: 1 },
-    html2canvas:  { 
-      scale: 2, 
-      useCORS: true, 
-      backgroundColor: '#0f172a', 
+    margin: [10, 10, 10, 10],
+    filename: filename,
+    image: { type: 'jpeg', quality: 1 },
+    html2canvas: {
+      scale: 2,
+      useCORS: true,
+      backgroundColor: '#0f172a',
       logging: false,
       scrollY: 0,
       width: elementWidth,
@@ -232,7 +232,7 @@ async function downloadAndUploadPDF() {
       windowWidth: document.documentElement.scrollWidth,
       windowHeight: document.documentElement.scrollHeight
     },
-    jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
   };
 
   try {
@@ -241,7 +241,7 @@ async function downloadAndUploadPDF() {
     await Promise.all(Array.from(imgs).map(img => {
       const originalSrc = img.src;
       img.dataset.originalSrc = originalSrc; // 記住原本的網址，以利事後復原
-      
+
       // 替換為 wsrv.nl 專門用來處理圖片跨域的穩定服務
       if (originalSrc.includes('drive.google.com') && !originalSrc.includes('wsrv.nl')) {
         img.crossOrigin = "anonymous";
@@ -260,7 +260,7 @@ async function downloadAndUploadPDF() {
 
     // 1. 取得 Base64
     const pdfBase64 = await html2pdf().set(opt).from(element).outputPdf('datauristring');
-    
+
     // 2. 默默背景上傳
     const payload = {
       action: 'uploadPDF',
@@ -268,7 +268,7 @@ async function downloadAndUploadPDF() {
       month: month,
       pdfBase64: pdfBase64
     };
-    
+
     // 完全不跳出警告、不等待完成 (默默儲存)
     fetch(API_URL, {
       method: 'POST',
@@ -279,7 +279,7 @@ async function downloadAndUploadPDF() {
     btn.innerHTML = '⬇️ 下載中...';
     await html2pdf().set(opt).from(element).save();
 
-  } catch(err) {
+  } catch (err) {
     console.error(err);
   } finally {
     // 復原 DOM 的樣式與圖片網址，確保網頁維持正常運作
@@ -288,7 +288,7 @@ async function downloadAndUploadPDF() {
     element.style.background = '';
     element.style.padding = '';
     element.style.borderRadius = '';
-    
+
     const imgs = element.querySelectorAll('img');
     imgs.forEach(img => {
       if (img.dataset.originalSrc) {
